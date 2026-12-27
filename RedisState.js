@@ -1,4 +1,13 @@
 const RedisConnector = require('./RedisConnector')
+const composeId = require('./composeId')
+
+function getValueIdFor(id, property){
+    return `${composeId(id, property)}.VALUE`
+}
+
+function getTypeIdFor(id, property){
+    return `${composeId(id, property)}.TYPE`
+}
 
 module.exports = function({databaseId}){
 
@@ -57,18 +66,6 @@ module.exports = function({databaseId}){
 
     async function get(id){
         return redisConnector.get(id)
-    }
-
-    function composeId(id1, id2){
-        return `${id1.length}${id1}${id2.length}${id2}`
-    }
-
-    function getValueIdFor(id, property){
-        return `${composeId(id, property)}.VALUE`
-    }
-
-    function getTypeIdFor(id, property){
-        return `${composeId(id, property)}.TYPE`
     }
 
     async function register(id){
